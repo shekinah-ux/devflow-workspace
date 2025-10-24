@@ -5,8 +5,8 @@ import os
 import json
 import subprocess
 import re
+import sys
 from pathlib import Path
-from datetime import datetime
 
 class IntelligentCodeReview:
     def __init__(self):
@@ -146,7 +146,7 @@ class IntelligentCodeReview:
             try:
                 with open(file_path) as f:
                     return json.load(f)
-            except:
+            except Exception:
                 return {}
         return {}
     
@@ -183,7 +183,6 @@ if __name__ == "__main__":
 
 def analyze_staged_files():
     """Analyze only staged files for commit"""
-    import subprocess
     
     try:
         # Get staged files
@@ -207,11 +206,12 @@ def analyze_staged_files():
         return []
 
 if __name__ == "__main__" and "--staged" in sys.argv:
+    reviewer = IntelligentCodeReview()
     staged_files = analyze_staged_files()
     if staged_files:
         print(f"[INTELLIGENCE] Analyzing {len(staged_files)} staged files...")
         for file_path in staged_files:
             if os.path.exists(file_path):
-                analyze_file(file_path)
+                reviewer.review_file(file_path)
     else:
         print("[INTELLIGENCE] No staged code files to analyze")

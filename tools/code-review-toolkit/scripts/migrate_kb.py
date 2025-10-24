@@ -1,19 +1,17 @@
 
-import json
-from pathlib import Path
 import sys
-
+from pathlib import Path
 # Add the src directory to the Python path to allow importing the toolkit modules
 src_path = Path(__file__).parent.parent / "src"
 sys.path.insert(0, str(src_path))
 
-from code_review_toolkit.pattern_learner import PatternLearner, Pattern
+import json
+from code_review_toolkit.pattern_learner import PatternLearner, Pattern  # noqa: E402
 
 def main():
     # Define paths
     old_kb_path = Path("/media/sunil-kr/storage/workspace/archive/Projects/dev-refactor (2)/dev-refactor-tools (2)/knowledge_base/review_patterns.json")
     new_kb_dir = Path(__file__).parent.parent / "knowledgebase"
-    new_kb_path = new_kb_dir / "learned_patterns.json"
 
     # Load old knowledgebase
     if not old_kb_path.exists():

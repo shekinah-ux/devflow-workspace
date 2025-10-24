@@ -5,7 +5,7 @@
 - **Status**: Proposed
 - **Priority**: High
 - **Author**: Amazon Q
-- **Reviewers**: [To be assigned]
+- **Reviewers**: Gemini, Warp, Copilot
 - **Date**: 2025-10-23
 
 ---

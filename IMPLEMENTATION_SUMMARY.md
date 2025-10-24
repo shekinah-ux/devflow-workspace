@@ -97,7 +97,7 @@ Successfully implemented comprehensive workspace improvements for the DevFlow mo
 1. **Fix Test Imports**: Resolve ModuleNotFoundError issues
    ```bash
    # Priority: High - Blocking CI/CD
-   cd /media/sunil-kr/workspace/project
+   cd /media/sunil-kr/workspace/projects/project
    python scripts/workspace_health.py
    ```
 

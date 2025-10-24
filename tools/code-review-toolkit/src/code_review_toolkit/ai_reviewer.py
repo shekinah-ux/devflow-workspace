@@ -9,10 +9,7 @@ Usage:
 """
 
 import json
-import re
-import subprocess
 import time
-import difflib
 import google.generativeai as genai
 from google.api_core import exceptions as google_exceptions
 import random
@@ -21,18 +18,13 @@ from dotenv import load_dotenv
 
 # Import existing provider infrastructure
 import sys
-from dataclasses import asdict
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 from concurrent.futures import ThreadPoolExecutor, as_completed
 # Assuming these imports are available in your structure
-from .review_cache import ReviewCache
-from .git_diff_helper import GitDiffHelper
-from .language_detector import LanguageDetector
 from .metrics_collector import MetricsCollector
 from .improvement_manager import ImprovementManager
 from .pattern_learner import PatternLearner 
-from .state_manager import ReviewStateManager
 from .context_builder import ContextBuilder
 from code_review_toolkit.common_types import AIReviewFinding, Category, Severity
 

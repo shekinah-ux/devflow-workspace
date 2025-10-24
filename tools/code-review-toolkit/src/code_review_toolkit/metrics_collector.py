@@ -6,9 +6,9 @@ providing insights into code quality trends and cost efficiency.
 """
 
 import json
-from datetime import datetime, timedelta
+from datetime import datetime
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict
 
 
 class MetricsCollector:

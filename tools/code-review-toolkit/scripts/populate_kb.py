@@ -1,19 +1,18 @@
 import sys
 from pathlib import Path
-from dataclasses import asdict
-import os
-from dotenv import load_dotenv
-
-# Load environment variables from .env file at the workspace root
-env_path = Path("/media/sunil-kr/storage/workspace/.env")
-load_dotenv(dotenv_path=env_path)
 
 # Add the src directory to the Python path to allow importing the toolkit modules
 src_path = Path(__file__).parent.parent / "src"
 sys.path.insert(0, str(src_path))
 
-from code_review_toolkit.ai_reviewer import AICodeReviewer
-from code_review_toolkit.pattern_learner import PatternLearner
+from dataclasses import asdict
+from dotenv import load_dotenv
+from code_review_toolkit.ai_reviewer import AICodeReviewer  # noqa: E402
+from code_review_toolkit.pattern_learner import PatternLearner  # noqa: E402
+
+# Load environment variables from .env file at the workspace root
+env_path = Path("/media/sunil-kr/storage/workspace/.env")
+load_dotenv(dotenv_path=env_path)
 
 def main():
     # 1. Define the target codebase to review
@@ -53,7 +52,7 @@ def main():
     pattern_learner.learn_from_findings([asdict(f) for f in findings]) # Convert findings to dicts
 
     print("Knowledgebase population complete.")
-    print(f"Top issues found:")
+    print("Top issues found:")
     for issue in pattern_learner.get_top_issues():
         print(f"- {issue['pattern']}: {issue['example']} (Severity: {issue['severity']})")
 

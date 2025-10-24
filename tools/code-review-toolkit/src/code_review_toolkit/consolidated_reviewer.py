@@ -5,13 +5,14 @@ Consolidated Code Reviewer
 This module provides a consolidated code review tool that leverages shared ignore logic
 and interacts with the centralized knowledge base.
 """
-
+import datetime
+import os
 from pathlib import Path
-from typing import List, Dict, Any
+from typing import Dict, Any
 
-from tinydb import TinyDB, Query
+from tinydb import TinyDB
 from devflow_shared_tools.consolidated_ignore_patterns import is_ignored
-from devflow_shared_tools.knowledge_base_schema import RepositoryInfo, Event, EventType
+from devflow_shared_tools.knowledge_base_schema import Event, EventType
 
 class ConsolidatedCodeReviewer:
     """

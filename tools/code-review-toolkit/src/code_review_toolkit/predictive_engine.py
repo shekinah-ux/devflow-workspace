@@ -2,7 +2,7 @@
 
 import json
 import os
-from datetime import datetime, timedelta
+from datetime import datetime
 from pathlib import Path
 from collections import defaultdict, Counter
 import subprocess
@@ -19,7 +19,7 @@ class PredictiveEngine:
         try:
             with open(self.kb_dir / "predictive_patterns.json") as f:
                 return json.load(f)
-        except:
+        except Exception:
             return {"temporal": {}, "contextual": {}, "environmental": {}}
     
     def _load_errors(self):
@@ -27,7 +27,7 @@ class PredictiveEngine:
         try:
             with open(self.kb_dir / "errors.json") as f:
                 return json.load(f)
-        except:
+        except Exception:
             return {}
     
     def _load_solutions(self):
@@ -35,7 +35,7 @@ class PredictiveEngine:
         try:
             with open(self.kb_dir / "solutions.json") as f:
                 return json.load(f)
-        except:
+        except Exception:
             return {}
     
     def analyze_patterns(self):
@@ -64,7 +64,7 @@ class PredictiveEngine:
                 
                 temporal[f"hour_{hour}"].append(error_type)
                 temporal[f"day_{day_of_week}"].append(error_type)
-            except:
+            except Exception:
                 continue
         
         # Find patterns with frequency > 1
@@ -143,7 +143,7 @@ class PredictiveEngine:
                                 "confidence": 0.6,
                                 "prevention": "restart_services"
                             }
-        except:
+        except Exception:
             pass
         
         return env_patterns
@@ -284,7 +284,7 @@ class PredictiveEngine:
         try:
             with open(self.kb_dir / "predictive_patterns.json", "w") as f:
                 json.dump(patterns, f, indent=2)
-        except:
+        except Exception:
             pass
 
 def main():
@@ -304,7 +304,7 @@ def main():
         print("🔍 Analyzing historical patterns...")
         patterns = engine.analyze_patterns()
         
-        print(f"✅ Pattern Analysis Complete:")
+        print("✅ Pattern Analysis Complete:")
         print(f"  • Temporal patterns: {len(patterns['temporal'])}")
         print(f"  • Contextual patterns: {len(patterns['contextual'])}")
         print(f"  • Environmental patterns: {len(patterns['environmental'])}")

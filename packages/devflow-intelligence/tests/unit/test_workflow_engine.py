@@ -201,7 +201,8 @@ class TestParallelWorkflowExecution:
         assert result["status"] == "completed"
 
         # Assert that the total execution time is less than the sum of individual task times,
-        # indicating parallel execution. (Each task takes 0.1s, so 2 tasks should take ~0.1s in parallel)
+        # indicating parallel execution.
+        # (Each task takes 0.1s, so 2 tasks should take ~0.1s in parallel)
         assert (end_time - start_time) < 0.15  # Allowing a small margin
 
     def test_skipped_task_in_parallel_execution(self, engine, sample_workflow):
@@ -214,7 +215,13 @@ class TestParallelWorkflowExecution:
             return "Should not run"
 
         engine.add_task(sample_workflow.id, "t1", "Failing Task", failing_task)
-        engine.add_task(sample_workflow.id, "t2", "Dependent Task", dependent_task, dependencies=["t1"])
+        engine.add_task(
+            sample_workflow.id,
+            "t2",
+            "Dependent Task",
+            dependent_task,
+            dependencies=["t1"],
+        )
 
         result = engine.execute_workflow(sample_workflow.id)
 

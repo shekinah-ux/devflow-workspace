@@ -1,14 +1,13 @@
 import os
 import json
 from pathlib import Path
-from typing import List, Dict, Any
+from typing import List, Dict
 import google.generativeai as genai
 from google.api_core import exceptions as google_exceptions 
 from dotenv import load_dotenv
 
 # Assuming these are available in your project structure
-from code_review_toolkit.pattern_learner import PatternLearner, Pattern 
-from code_review_toolkit.common_types import AIReviewFinding # Reusing AIReviewFinding for proposed issues structure
+from code_review_toolkit.pattern_learner import PatternLearner 
 
 class IssueProposer:
     # Defining the model priority as requested: Pro (default) -> Flash -> Flash-Lite

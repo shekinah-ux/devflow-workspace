@@ -86,7 +86,7 @@ repos:
     hooks:
       - id: pytest-check
         name: pytest-check
-        entry: bash -c 'cd /media/sunil-kr/workspace/project && source .venv/bin/activate && python -m pytest --tb=short -x'
+        entry: bash -c 'cd /media/sunil-kr/workspace/projects/project && source .venv/bin/activate && python -m pytest --tb=short -x'
         language: system
         pass_filenames: false
         always_run: true

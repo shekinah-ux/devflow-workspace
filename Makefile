@@ -37,21 +37,21 @@ help:
 	@echo "$(GREEN)Documentation:$(NC)"
 	@echo "  make docs              Build all documentation"
 	@echo "  make docs-serve        Serve wiki locally"
+	@echo ""
+	@echo "$(GREEN)Workflow Automation:$(NC)"
+	@echo "  make workflow-sync     Sync proposal dashboard"
+	@echo "  make workflow-health   Check workflow health"
+	@echo "  make workflow-improve  Run self-improvement automation"
 
 # Installation
 install:
 	@echo "$(BLUE)Installing all packages...$(NC)"
-	cd packages/devflow-intelligence && pip install -e .
-	cd packages/devflow-tracker && pip install -e .
-	cd tools/code-review-toolkit && pip install -e .
+	uv sync --no-dev
 	@echo "$(GREEN)✓ Installation complete$(NC)"
 
 install-dev:
 	@echo "$(BLUE)Installing with dev dependencies...$(NC)"
 	uv sync
-	cd packages/devflow-intelligence && pip install -e ".[dev]"
-	cd packages/devflow-tracker && pip install -e ".[dev]"
-	cd tools/code-review-toolkit && pip install -e ".[dev]"
 	@echo "$(GREEN)✓ Dev installation complete$(NC)"
 
 sync:
@@ -63,9 +63,9 @@ sync:
 test:
 	@echo "$(BLUE)Running all tests...$(NC)"
 	@echo "$(YELLOW)Testing devflow-intelligence...$(NC)"
-	@bash -c "export PYTHONPATH=packages/devflow-intelligence/src:$$PYTHONPATH && /media/sunil-kr/workspace/project/.venv/bin/python -m pytest packages/devflow-intelligence/tests/ -v"
+	@bash -c "export PYTHONPATH=packages/devflow-intelligence/src:$$PYTHONPATH && /media/sunil-kr/workspace/projects/project/.venv/bin/python -m pytest packages/devflow-intelligence/tests/ -v"
 	@echo "$(YELLOW)Testing code-review-toolkit...$(NC)"
-	@bash -c "export PYTHONPATH=tools/code-review-toolkit/src:$$PYTHONPATH && /media/sunil-kr/workspace/project/.venv/bin/python -m pytest tools/code-review-toolkit/tests/ -v"
+	@bash -c "export PYTHONPATH=tools/code-review-toolkit/src:$$PYTHONPATH && /media/sunil-kr/workspace/projects/project/.venv/bin/python -m pytest tools/code-review-toolkit/tests/ -v"
 	@echo "$(GREEN)✓ All tests complete$(NC)"
 
 test-package:
@@ -84,20 +84,20 @@ coverage:
 # Code Quality
 lint:
 	@echo "$(BLUE)Linting all packages...$(NC)"
-	ruff check packages/devflow-intelligence/src packages/devflow-intelligence/tests
-	ruff check tools/code-review-toolkit/src tools/code-review-toolkit/tests
+	.venv/bin/ruff check packages/devflow-intelligence/src packages/devflow-intelligence/tests
+	.venv/bin/ruff check tools/code-review-toolkit/src tools/code-review-toolkit/tests
 	@echo "$(GREEN)✓ Linting complete$(NC)"
 
 format:
 	@echo "$(BLUE)Formatting all code...$(NC)"
-	black packages/devflow-intelligence/src packages/devflow-intelligence/tests
-	black tools/code-review-toolkit/src tools/code-review-toolkit/tests
+	.venv/bin/black packages/devflow-intelligence/src packages/devflow-intelligence/tests
+	.venv/bin/black tools/code-review-toolkit/src tools/code-review-toolkit/tests
 	@echo "$(GREEN)✓ Formatting complete$(NC)"
 
 type-check:
 	@echo "$(BLUE)Type checking all packages...$(NC)"
-	cd packages/devflow-intelligence && mypy src/
-	cd tools/code-review-toolkit && mypy src/ || true
+	uv run mypy packages/devflow-intelligence/src/
+	uv run mypy tools/code-review-toolkit/src/ || true
 	@echo "$(GREEN)✓ Type checking complete$(NC)"
 
 check-all: lint type-check test
@@ -181,3 +181,72 @@ benchmark:
 update-deps:
 	@echo "$(BLUE)Updating Dependencies$(NC)"
 	uv sync --upgrade
+
+review-analyze:
+	@echo "$(BLUE)📊 Analyzing New Files$(NC)"
+	@python3 scripts/review_analyzer.py
+
+consolidate:
+	@echo "$(BLUE)🔄 Executing Consolidations$(NC)"
+	@python3 scripts/consolidation_manager.py
+
+safe-consolidate:
+	@echo "$(BLUE)🛡️  Safe Consolidation Strategy$(NC)"
+	@python3 scripts/safe_consolidation_strategy.py
+
+transform-analyze:
+	@echo "$(BLUE)📊 Analyzing Project for Transformation$(NC)"
+	@python3 scripts/project_transformer.py analyze
+
+transform-plan:
+	@echo "$(BLUE)📋 Creating Transformation Plan$(NC)"
+	@python3 scripts/project_transformer.py plan
+
+transform-dry-run:
+	@echo "$(BLUE)🔍 Transformation Dry Run$(NC)"
+	@python3 scripts/project_transformer.py dry-run
+
+transform-execute:
+	@echo "$(BLUE)🔄 Executing Transformation$(NC)"
+	@python3 scripts/project_transformer.py transform
+
+doc-create:
+	@echo "$(BLUE)📄 Creating Document$(NC)"
+	@python3 scripts/document_workflow.py create --name $(NAME) --type $(TYPE) --content "$(CONTENT)"
+
+doc-list:
+	@echo "$(BLUE)📋 Listing Documents$(NC)"
+	@python3 scripts/document_workflow.py list
+
+# Workflow Automation
+workflow-sync:
+	@echo "$(BLUE)Syncing proposal dashboard...$(NC)"
+	@python3 scripts/workflow_automation.py sync
+
+workflow-health:
+	@echo "$(BLUE)Checking workflow health...$(NC)"
+	@python3 scripts/workflow_automation.py health
+
+workflow-improve:
+	@echo "$(BLUE)Running self-improvement automation...$(NC)"
+	@bash scripts/gemini_automation.sh
+	@python3 scripts/workflow_automation.py auto-improve
+
+workflow-archive:
+	@echo "$(BLUE)Archive proposal (usage: make workflow-archive ID=PROPOSAL-ID)...$(NC)"
+	@if [ -z "$(ID)" ]; then echo "$(YELLOW)Usage: make workflow-archive ID=PROPOSAL-ID$(NC)"; exit 1; fi
+	@python3 scripts/workflow_automation.py archive $(ID)
+
+# Knowledge Base
+knowledge-search:
+	@echo "$(BLUE)Searching knowledge base (usage: make knowledge-search QUERY='your query')...$(NC)"
+	@if [ -z "$(QUERY)" ]; then echo "$(YELLOW)Usage: make knowledge-search QUERY='your search terms'$(NC)"; exit 1; fi
+	@python3 scripts/knowledge_db.py search "$(QUERY)"
+
+knowledge-insights:
+	@echo "$(BLUE)Getting insights by category (usage: make knowledge-insights CATEGORY=code_quality)...$(NC)"
+	@python3 scripts/knowledge_db.py insights $(CATEGORY)
+
+knowledge-import:
+	@echo "$(BLUE)Importing responses to knowledge base...$(NC)"
+	@python3 scripts/knowledge_db.py import

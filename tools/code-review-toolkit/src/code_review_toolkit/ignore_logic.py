@@ -1,7 +1,6 @@
 """
 Module for handling ignore logic, such as .gitignore files.
 """
-import os
 from pathlib import Path
 from typing import List, Set
 

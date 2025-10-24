@@ -7,7 +7,7 @@ by analyzing its dependencies and extracting relevant code snippets from them.
 
 import ast
 from pathlib import Path
-from typing import Dict, List, Optional, Set
+from typing import Dict, List, Optional
 
 
 class ContextBuilder:

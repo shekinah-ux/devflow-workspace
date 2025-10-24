@@ -1,6 +1,5 @@
 """Tests for custom rules engine"""
-import pytest
-from code_review_toolkit.custom_rules import CustomRule, CustomRuleEngine
+from code_review_toolkit.custom_rules import CustomRule
 
 
 def test_custom_rule_creation():

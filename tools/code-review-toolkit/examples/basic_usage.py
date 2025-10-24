@@ -2,7 +2,7 @@
 """Basic usage example for code-review-toolkit"""
 
 from pathlib import Path
-from code_review_toolkit import AICodeReviewer, ReviewCache, CustomRuleEngine
+from code_review_toolkit import AICodeReviewer, CustomRuleEngine
 
 def main():
     # Example 1: AI Review with caching

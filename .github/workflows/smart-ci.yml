@@ -1,0 +1,31 @@
+name: Smart CI
+on: [push, pull_request]
+
+jobs:
+  detect-changes:
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.changes.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+      - name: Detect package changes
+        id: changes
+        run: |
+          python3 scripts/detect_changes.py --range "${{ github.event.before }}...${{ github.sha }}" > packages.json || true
+          echo "::set-output name=packages::$(cat packages.json)"
+
+  test-packages:
+    needs: detect-changes
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        package: [devflow-intelligence] # placeholder; in real workflow, expand from packages output
+    steps:
+      - uses: actions/checkout@v3
+      - name: Test ${{ matrix.package }}
+        run: |
+          make test-package PACKAGE=${{ matrix.package }}

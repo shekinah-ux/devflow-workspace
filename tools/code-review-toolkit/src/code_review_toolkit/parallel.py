@@ -136,7 +136,7 @@ class ParallelReviewer:
 
     def _print_summary(self):
         """Print processing summary"""
-        print(f"\n--- Parallel Processing Summary ---")
+        print("\n--- Parallel Processing Summary ---")
         print(f"Total: {self.stats['total_files']}")
         print(f"Successful: {self.stats['successful']}")
         print(f"Failed: {self.stats['failed']}")

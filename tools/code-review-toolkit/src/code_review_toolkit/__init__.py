@@ -22,6 +22,8 @@ __all__ = [
     "AIReviewFinding",
     "Severity",
     "Category",
+    "PatternLearner",
+    "Pattern",
 ]
 
 # Pattern Learning

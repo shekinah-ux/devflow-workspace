@@ -8,7 +8,7 @@
        The DevFlow Workspace is identified as a **Code Project** with a **Python-based monorepo** architecture.
 
    -   **Root Directory**:
-      `/media/sunil-kr/workspace/project`
+      `/media/sunil-kr/workspace/projects/project`
    -   **Key Subdirectories**:
    -  `packages/`: Contains core Python packages (e.g., `devflow-intelligence`, `devflow-tracker`).
    -  `tools/`: Houses shared tools (e.g., `code-review-toolkit`).

@@ -1,4 +1,4 @@
-from typing import Dict, List
+from typing import Dict
 
 class ImprovementManager:
     def __init__(self):

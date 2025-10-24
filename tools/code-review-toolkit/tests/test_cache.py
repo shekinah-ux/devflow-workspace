@@ -1,5 +1,4 @@
 """Tests for caching system"""
-import pytest
 from pathlib import Path
 from code_review_toolkit.review_cache import ReviewCache
 

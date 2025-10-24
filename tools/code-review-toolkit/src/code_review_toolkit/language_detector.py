@@ -49,8 +49,8 @@ if __name__ == "__main__":
     # Example usage
     detector = LanguageDetector()
     
-    print(f"Python file: {detector.detect(Path("main.py"))}")
-    print(f"JavaScript file: {detector.detect(Path("script.js"))}")
-    print(f"TypeScript file: {detector.detect(Path("app.ts"))}")
-    print(f"Unknown file: {detector.detect(Path("document.txt"))}")
-    print(f"Markdown file: {detector.detect(Path("README.md"))}")
+    print(f"Python file: {detector.detect(Path('main.py'))}")
+    print(f"JavaScript file: {detector.detect(Path('script.js'))}")
+    print(f"TypeScript file: {detector.detect(Path('app.ts'))}")
+    print(f"Unknown file: {detector.detect(Path('document.txt'))}")
+    print(f"Markdown file: {detector.detect(Path('README.md'))}")
